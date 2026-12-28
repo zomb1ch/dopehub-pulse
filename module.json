@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": "com.dopehub.pulse",
+  "name": "Пульс системы",
+  "version": "1.0.0",
+  "summary": "Живой обзор загрузки процессора, памяти и аптайма без установки тяжёлых служб.",
+  "description": "Демонстрационный модуль-панель. Показывает, как модуль может отдавать живые данные в едином интерфейсе DopeHub и менять их через декларативные настройки. Данные читаются через стандартную библиотеку Node.js и никуда не отправляются.",
+  "author": "DopeHub",
+  "category": "Система",
+  "icon": "activity",
+  "accent": "#55D6F2",
+  "repo": "zomb1ch/dopehub-pulse",
+  "homepage": "https://github.com/zomb1ch/dopehub-pulse",
+  "license": "MIT",
+  "minHubVersion": "0.1.0",
+  "timeoutMs": 8000,
+  "runtime": {
+    "command": "node",
+    "args": ["backend/index.mjs"]
+  },
+  "permissions": ["system-info"],
+  "settings": [
+    {
+      "key": "show_cpu",
+      "type": "toggle",
+      "label": "Загрузка процессора",
+      "description": "Показывать карточку с текущей загрузкой CPU.",
+      "default": true
+    },
+    {
+      "key": "show_memory",
+      "type": "toggle",
+      "label": "Использование памяти",
+      "description": "Показывать занятую и общую оперативную память.",
+      "default": true
+    },
+    {
+      "key": "load_threshold",
+      "type": "range",
+      "label": "Порог предупреждения CPU",
+      "description": "Если загрузка процессора выше порога, модуль покажет предупреждение.",
+      "default": 85,
+      "min": 50,
+      "max": 99,
+      "step": 1,
+      "unit": "%"
+    },
+    {
+      "key": "detail_level",
+      "type": "select",
+      "label": "Детализация",
+      "description": "Краткий режим оставляет только показатели без списка ядер.",
+      "default": "full",
+      "options": [
+        { "value": "full", "label": "Подробно" },
+        { "value": "compact", "label": "Кратко" }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "refresh",
+      "label": "Обновить показатели",
+      "description": "Снять свежий срез загрузки процессора и памяти.",
+      "icon": "refresh-cw",
+      "style": "secondary"
+    }
+  ]
+}

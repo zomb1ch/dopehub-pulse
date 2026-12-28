@@ -1,0 +1,38 @@
+name: Release module
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install packaging dependency
+        run: npm install --no-audit --no-fund
+
+      - name: Pack module and checksums
+        run: npm run pack
+
+      - name: Ensure tag matches module.json version
+        run: |
+          node -e "const m=require('./module.json'); const t=process.env.GITHUB_REF_NAME.replace(/^v/,''); if(t!==m.version){console.error('Tag '+t+' does not match module.json version '+m.version);process.exit(1)}"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.dhmod
+            dist/SHA256SUMS.txt
+          generate_release_notes: true
